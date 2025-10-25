@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewsHub — Сайт Новин</title>
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #f5f6f7;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 20px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .video-container {
+      position: relative;
+      width: 90%;
+      max-width: 800px;
+      aspect-ratio: 16 / 9;
+      margin: 30px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .description {
+      max-width: 800px;
+      width: 90%;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 30px;
+      margin: 40px 0 70px 0;
+      line-height: 1.6;
+      font-size: 1rem;
+      color: #444;
+    }
+
+    /* Слайдер */
+    .slider {
+      position: relative;
+      max-width: 900px;
+      width: 90%;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 50px;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slides img {
+      width: 100%;
+      border-radius: 16px;
+      object-fit: contain;
+    }
+
+    .slider button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 1.2rem;
+    }
+
+    .slider button:hover {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .prev {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+    a.back {
+      display: inline-block;
+      text-decoration: none;
+      background: #222;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      margin-bottom: 40px;
+      transition: background 0.25s ease;
+    }
+
+    a.back:hover {
+      background: #444;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>NewsUkraine — Сайт Новин</h1>
+  </header>
+
+  <div class="video-container">
+    <!-- 🔹 Замінити посилання нижче на твоє YouTube відео -->
+    <iframe 
+      src="https://www.youtube.com/embed/QBij09sGL6w" 
+      title="YouTube video player" 
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <div class="description">
+    <p><strong>NewsUkraine</strong> — це вебсайт, який поєднує новини з трьох різних джерел в одному інтерфейсі. 
+    Мета проєкту — зробити споживання інформації зручним та швидким. 
+    Користувач може бачити найактуальніші події без потреби відкривати окремі портали.  
+    Я реалізував це через об’єднання API кількох новинних сайтів, структурував контент і створив чистий, зрозумілий дизайн.</p>
+  </div>
+
+  <div class="slider">
+    <div class="slides">
+      <img src="images/site16.png" alt="Скріншот сторінки 1">
+      <img src="images/site15.png" alt="Скріншот сторінки 2">
+      <img src="images/site14.png" alt="Скріншот сторінки 3">
+      <img src="images/site13.png" alt="Скріншот сторінки 4">
+      <img src="images/v1.png" alt="Скріншот сторінки 5">
+      <img src="images/v2.png" alt="Скріншот сторінки 6">
+      <img src="images/v3.png" alt="Скріншот сторінки 7">
+      <img src="images/v4.png" alt="Скріншот сторінки 8">
+      <img src="images/v5.png" alt="Скріншот сторінки 9">
+      <img src="images/v6.png" alt="Скріншот сторінки 10">
+      <img src="images/site12.png" alt="Скріншот сторінки 11">
+      <img src="images/site11.png" alt="Скріншот сторінки 12">
+    </div>
+    <button class="prev">❮</button>
+    <button class="next">❯</button>
+  </div>
+
+  <a href="index.html" class="back">← Назад на головну</a>
+
+  <footer>
+    © 2025 Administrator. Усі права захищено.
+  </footer>
+
+  <script>
+    // Простий слайдер
+    const slides = document.querySelector('.slides');
+    const images = document.querySelectorAll('.slides img');
+    const prev = document.querySelector('.prev');
+    const next = document.querySelector('.next');
+    let index = 0;
+
+    function showSlide(i) {
+      if (i >= images.length) index = 0;
+      else if (i < 0) index = images.length - 1;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    next.addEventListener('click', () => {
+      index++;
+      showSlide(index);
+    });
+
+    prev.addEventListener('click', () => {
+      index--;
+      showSlide(index);
+    });
+  </script>
+
+</body>
+</html>

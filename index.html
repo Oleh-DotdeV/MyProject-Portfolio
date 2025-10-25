@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Моє портфоліо</title>
+    <style>
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #f5f6f7;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 20px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #555;
+      font-size: 1.1rem;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      width: 90%;
+      max-width: 900px;
+      padding: 40px 0;
+    }
+
+    .project-card1 {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      text-align: center;
+      padding: 20px 20px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card2 {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      text-align: center;
+      padding: 20px 20px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card1:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .project-card2:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .project-card1 h2 {
+      margin: 10px 0;
+      font-size: 1.4rem;
+    }
+
+    .project-card2 h2 {
+      margin: 10px 0;
+      font-size: 1.4rem;
+    }
+
+    .project-card1 p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 37px;
+    }
+
+    .project-card2 p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .project-card1 a {
+      display: inline-block;
+      text-decoration: none;
+      background-color: #222;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: background-color 0.25s ease;
+    }
+
+    .project-card2 a {
+      display: inline-block;
+      text-decoration: none;
+      background-color: #222;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: background-color 0.25s ease;
+    }
+
+    .project-card1 img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin: 0 0 15px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      object-fit: cover;
+    }
+
+    .project-card1 a:hover {
+      background-color: #444;
+    }
+
+    .project-card2 img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin: 0 0 15px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      object-fit: cover;
+    }
+
+    .project-card2 a:hover {
+      background-color: #444;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Моє портфоліо</h1>
+    <p>Мої особисті проєкти з веброзробки</p>
+  </header>
+
+  <section class="projects">
+    <div class="project-card1">
+      <img src="images/site2.png" alt="Скріншот першого проєкту">
+      <h2>NewsUkraine - Сайт Новин</h2>
+      <p>Сайт, що збирає новини з трьох різних джерел і показує їх в одній зручній стрічці.</p>
+      <a href="project1.html">Переглянути</a>
+    </div>
+
+    <div class="project-card2">
+      <img src="images/site1.png" alt="Скріншот другого проєкту">
+      <h2>E-commerce Сайт</h2>
+      <p>Повнофункціональний інтернет-магазин з кошиком, аутентифікацією користувачів та панеллю адміністратора.</p>
+      <a href="project2.html">Переглянути</a>
+      <br>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Administrator. Усі права захищено.
+  </footer>
+</body>
+</html>
